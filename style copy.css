@@ -1,0 +1,161 @@
+
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600&display=swap');
+
+/* Global Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #050816, #101b3d, #090e20);
+    overflow: hidden;
+    position: relative;
+}
+
+/* Animated Background */
+body::before,
+body::after {
+    content: "";
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.5;
+    animation: glow 6s ease-in-out infinite alternate;
+}
+
+body::before {
+    background: #00e5ff;
+    top: -100px;
+    left: -100px;
+}
+
+body::after {
+    background: #8a2be2;
+    bottom: -100px;
+    right: -100px;
+    animation-delay: 2s;
+}
+
+@keyframes glow {
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.4);
+    }
+}
+
+/* Main Clock Box */
+.box {
+    width: 90%;
+    max-width: 650px;
+    padding: 60px 35px;
+    text-align: center;
+
+    background: rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 25px;
+
+    box-shadow:
+        0 0 30px rgba(0, 229, 255, 0.15),
+        0 20px 50px rgba(0, 0, 0, 0.4);
+
+    position: relative;
+    z-index: 1;
+
+    transition: 0.4s ease;
+}
+
+/* Hover Effect */
+.box:hover {
+    transform: translateY(-8px);
+    box-shadow:
+        0 0 45px rgba(0, 229, 255, 0.35),
+        0 25px 60px rgba(0, 0, 0, 0.5);
+    border-color: #00e5ff;
+}
+
+/* Heading */
+.box h1 {
+    color: #ffffff;
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 5px;
+    margin-bottom: 35px;
+    text-shadow: 0 0 15px #00e5ff;
+}
+
+/* Clock Numbers */
+#clock {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(2rem, 7vw, 4.5rem);
+    font-weight: 700;
+    color: #00f7ff;
+    letter-spacing: 5px;
+
+    text-shadow:
+        0 0 10px #00e5ff,
+        0 0 25px #00e5ff,
+        0 0 50px rgba(0, 229, 255, 0.6);
+
+    padding: 20px 0;
+    animation: pulse 2s infinite alternate;
+}
+
+@keyframes pulse {
+    from {
+        text-shadow: 0 0 10px #00e5ff;
+    }
+
+    to {
+        text-shadow:
+            0 0 20px #00e5ff,
+            0 0 40px #00e5ff;
+    }
+}
+
+/* Bottom Text */
+.box h4 {
+    color: #cbd5e1;
+    font-size: 1rem;
+    font-weight: 400;
+    letter-spacing: 2px;
+    margin-top: 30px;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+
+    .box {
+        padding: 45px 15px;
+        width: 92%;
+    }
+
+    .box h1 {
+        font-size: 1.4rem;
+        letter-spacing: 3px;
+    }
+
+    #clock {
+        font-size: 2.3rem;
+        letter-spacing: 2px;
+    }
+
+    .box h4 {
+        font-size: 0.85rem;
+    }
+}
